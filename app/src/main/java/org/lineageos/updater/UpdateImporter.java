@@ -20,6 +20,7 @@ import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.content.Intent;
 import android.net.Uri;
+import android.os.Build;
 import android.os.ParcelFileDescriptor;
 import android.util.Log;
 
@@ -161,6 +162,10 @@ public class UpdateImporter {
 
     @SuppressWarnings("ResultOfMethodCallIgnored")
     private void verifyPackage(File file) throws Exception {
+        if (!Build.TYPE.equals("user")) {
+            Log.i(TAG, "Non-user build (" + Build.TYPE + "), skipping package verification");
+            return;
+        }
         try {
             android.os.RecoverySystem.verifyPackage(file, null, null);
         } catch (Exception e) {
